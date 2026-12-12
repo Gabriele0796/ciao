@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fausto Calvo Architetto · La casa che immaginate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--carta:#ffffff;--fondo:#f6f6f4;--testo:#161616;--grigio:#55554f;--tenue:#8a8a85;--linea:#dededa;--nero:#111;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:'Jost','Avenir Next',Arial,sans-serif;font-weight:400;background:var(--carta);color:var(--testo);line-height:1.45;-webkit-font-smoothing:antialiased;}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.display{font-family:'Jost',sans-serif;font-style:normal;font-weight:400;}
+
+/* testata */
+.testa{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);}
+.testa-in{max-width:620px;margin:0 auto;padding:14px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.testa img{height:30px;display:block;}
+.testa .marchio{display:flex;align-items:center;gap:10px;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--testo);}
+.testa .parte{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grigio);text-align:right;}
+.linea{height:2px;background:var(--linea);}
+.linea div{height:2px;background:var(--nero);width:0;transition:width .4s ease;}
+
+/* schermata */
+main{max-width:620px;margin:0 auto;padding:34px 22px 140px;min-height:calc(100vh - 60px);}
+.schermo.nuovo{animation:entra .35s ease;}
+@keyframes entra{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.num{font-size:.74rem;font-weight:600;letter-spacing:.1em;color:var(--tenue);margin-bottom:10px;}
+h1.q{font-family:'Jost',sans-serif;font-style:normal;font-weight:400;font-size:2.05rem;line-height:1.15;margin-bottom:10px;}
+.aiuto{color:var(--grigio);font-size:.95rem;margin-bottom:24px;}
+.q + .opz, .q + .chips, .q + .campi{margin-top:24px;}
+
+/* scelta singola */
+.opz{display:flex;flex-direction:column;gap:10px;}
+.opz button{display:flex;align-items:center;gap:14px;text-align:left;padding:17px 18px;border:1px solid var(--linea);background:var(--carta);font-size:1.02rem;color:var(--testo);border-radius:3px;transition:border-color .15s,background .15s;}
+.opz button::before{content:'';flex:none;width:18px;height:18px;border:1px solid var(--tenue);border-radius:50%;}
+.opz button:hover{border-color:var(--nero);}
+.opz button.on{background:var(--nero);color:#fff;border-color:var(--nero);}
+.opz button.on::before{border-color:#fff;background:radial-gradient(circle,#fff 0 4px,transparent 5px);}
+
+/* scelta multipla */
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.chips button{padding:11px 16px;border:1px solid var(--linea);background:var(--carta);border-radius:40px;font-size:.95rem;color:var(--testo);display:inline-flex;align-items:center;gap:8px;transition:border-color .15s,background .15s;}
+.chips button:hover{border-color:var(--nero);}
+.chips button.on{background:var(--nero);color:#fff;border-color:var(--nero);}
+.chips button .ord{display:none;width:20px;height:20px;border-radius:50%;background:#fff;color:var(--nero);font-size:.72rem;font-weight:700;align-items:center;justify-content:center;}
+.chips button.on .ord{display:inline-flex;}
+.chips button[disabled]{opacity:.35;cursor:default;}
+.conta-max{font-size:.8rem;color:var(--grigio);margin-top:14px;}
+
+/* contatori */
+.contatori{border-top:1px solid var(--linea);}
+.cont{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--linea);font-size:1.02rem;}
+.step{display:flex;align-items:center;gap:4px;}
+.step button{width:40px;height:40px;border:1px solid var(--linea);background:var(--carta);border-radius:50%;font-size:1.2rem;line-height:1;color:var(--testo);}
+.step button:hover{border-color:var(--nero);}
+.step output{min-width:34px;text-align:center;font-family:'Jost',sans-serif;font-size:1.5rem;}
+.sotto-tit{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grigio);margin:28px 0 12px;}
+
+/* testo */
+.campi{display:flex;flex-direction:column;gap:18px;}
+.campi label{display:flex;flex-direction:column;gap:7px;font-size:.88rem;font-weight:600;color:var(--grigio);}
+.campi input,.campi textarea,.poi input{font:inherit;font-size:1.05rem;color:var(--testo);border:none;border-bottom:1px solid var(--tenue);padding:10px 0;background:transparent;border-radius:0;}
+.campi textarea{border:1px solid var(--linea);padding:12px 14px;min-height:110px;resize:vertical;font-size:1rem;}
+.campi input:focus,.campi textarea:focus,.poi input:focus{outline:none;border-color:var(--nero);}
+.nota-dopo{margin-top:22px;padding:14px 16px;background:var(--fondo);font-size:.9rem;color:var(--grigio);}
+.poi{margin-top:18px;display:none;}
+.poi.on{display:block;}
+.poi input{width:100%;}
+
+/* immagini */
+.galleria{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.galleria.alte{grid-template-columns:repeat(3,1fr);}
+.galleria button{position:relative;padding:0;border:none;background:none;display:block;overflow:hidden;}
+.galleria img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .3s,filter .3s;}
+.galleria.alte img{aspect-ratio:9/16;}
+.galleria button::after{content:'';position:absolute;inset:0;border:3px solid transparent;transition:border-color .15s;}
+.galleria button.on::after{border-color:var(--nero);}
+.galleria .spunta{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:var(--tenue);border:1px solid var(--linea);}
+.galleria button.on .spunta{background:var(--nero);color:#fff;border-color:var(--nero);}
+.galleria button:not(.on):hover img{transform:scale(1.03);}
+
+/* navigazione */
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(to top,#fff 70%,rgba(255,255,255,0));padding:26px 0 calc(18px + env(safe-area-inset-bottom));z-index:6;}
+.nav-in{max-width:620px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.indietro{background:none;border:none;color:var(--grigio);font-size:.92rem;font-weight:600;padding:12px 4px;}
+.avanti{background:var(--nero);color:#fff;border:1px solid var(--nero);padding:15px 30px;font-size:1rem;font-weight:700;border-radius:2px;min-width:150px;}
+.avanti.salta{background:var(--carta);color:var(--testo);}
+.nav.nascosta{display:none;}
+
+/* apertura */
+.apertura{text-align:center;padding-top:6vh;}
+.apertura img{width:min(220px,60vw);margin-bottom:40px;}
+.apertura h1{font-family:'Jost',sans-serif;font-style:normal;font-weight:400;font-size:2.7rem;line-height:1.08;margin-bottom:18px;}
+.apertura p{color:var(--grigio);font-size:1.02rem;max-width:420px;margin:0 auto 12px;}
+.fatti{display:flex;justify-content:center;gap:0;margin:34px auto 38px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);max-width:440px;}
+.fatti div{flex:1;padding:14px 6px;font-size:.88rem;line-height:1.3;color:var(--grigio);}
+.fatti div+div{border-left:1px solid var(--linea);}
+.fatti b{display:block;font-family:'Jost',sans-serif;font-style:normal;font-weight:400;font-size:1.35rem;color:var(--testo);margin-bottom:2px;}
+.grande{background:var(--nero);color:#fff;border:none;padding:17px 44px;font-size:1.02rem;font-weight:700;border-radius:2px;}
+
+/* scheda finale */
+.fine-t{font-family:'Jost',sans-serif;font-style:normal;font-weight:400;font-size:2.2rem;line-height:1.1;margin-bottom:10px;}
+.scheda{border:1px solid var(--linea);margin:26px 0;background:var(--carta);}
+.scheda-testa{padding:22px 22px 18px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.scheda-testa .chi{font-family:'Jost',sans-serif;font-style:normal;font-size:1.6rem;line-height:1.1;}
+.scheda-testa .dove{font-size:.85rem;color:var(--grigio);margin-top:4px;}
+.scheda-testa img{width:86px;flex:none;}
+.blocco{padding:18px 22px;border-bottom:1px solid var(--linea);}
+.blocco:last-child{border-bottom:none;}
+.blocco-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;}
+.blocco-t h3{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grigio);}
+.blocco-t button{background:none;border:none;font-size:.78rem;color:var(--tenue);text-decoration:underline;text-underline-offset:3px;}
+.riga{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:5px 0;font-size:.95rem;}
+.riga span:last-child{white-space:pre-line;}
+.riga span:first-child{color:var(--grigio);font-size:.85rem;padding-top:2px;}
+.parole{display:flex;gap:8px;flex-wrap:wrap;}
+.parole span{font-family:'Jost',sans-serif;font-style:normal;font-size:1.2rem;white-space:nowrap;}
+.parole span+span::before{content:'·';margin-right:8px;color:var(--tenue);font-style:normal;}
+.miniature{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.miniature img{width:62px;height:62px;object-fit:cover;display:block;}
+.vuoto{color:var(--tenue);font-size:.88rem;font-style:italic;}
+.azioni{display:flex;flex-direction:column;gap:10px;}
+.azioni button{padding:16px;font-size:1rem;font-weight:700;border-radius:2px;border:1px solid var(--nero);background:var(--carta);color:var(--testo);}
+.azioni button.pieno{background:var(--nero);color:#fff;}
+.grazie{text-align:center;color:var(--grigio);font-size:.92rem;margin-top:26px;}
+.copiato{font-size:.85rem;color:var(--grigio);text-align:center;min-height:1.2em;}
+
+@media (max-width:420px){
+  h1.q{font-size:1.75rem;}
+  .apertura h1{font-size:2.3rem;}
+  .riga{grid-template-columns:100px 1fr;}
+}
+
+@media print{
+  @page{size:A4;margin:14mm;}
+  .testa,.nav,.fine-intro,.azioni,.grazie,.copiato,.blocco-t button{display:none !important;}
+  main{padding:0;max-width:none;min-height:0;}
+  .schermo{animation:none;}
+  .scheda{margin:0;border-color:#bbb;}
+  .blocco{break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<header class="testa" id="testa">
+  <div class="testa-in"><span class="marchio"><img src="../questionario/img/logo-segno.png" alt="">Fausto Calvo</span><span class="parte" id="parte"></span></div>
+  <div class="linea"><div id="avanz"></div></div>
+</header>
+
+<main id="main"></main>
+
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <button type="button" class="indietro" id="b-indietro">&larr; Indietro</button>
+    <button type="button" class="avanti" id="b-avanti">Avanti</button>
+  </div>
+</nav>
+
+<script>
+/* Le risposte restano solo su questo dispositivo (localStorage). Nessun server, nessun codice che cancella. */
+const CHIAVE = 'fc-questionario-nuovo-v1';
+const WA = '393382450447';
+const IMG = '../questionario/img/';
+const NUOVA = 'Costruire una casa nuova';
+const RISTR = 'Ristrutturare una casa che esiste già';
+const STILE = {mediterraneo:'Mediterraneo', minimal:'Minimal', luxury:'Luxury'};
+
+const SPAZI = ['Cabina armadio','Bagno in camera','Studio','Stanza per gli ospiti','Lavanderia','Dispensa','Ripostiglio','Cantina','Garage','Camino','Palestra','Sauna o spa','Piscina','Giardino','Orto','Terrazza','Cucina esterna o barbecue','Pergolato','Stanza giochi'];
+
+const PASSI = [
+  {t:'apertura'},
+
+  {parte:'Voi', t:'testo', q:'Come vi chiamate?', campi:[
+    {k:'nome', lab:'Nome e cognome'},
+    {k:'luogo', lab:'Dove si trova la casa', ph:'Comune o indirizzo'}]},
+  {parte:'Voi', t:'scelta', k:'tipo', q:'Che progetto avete in mente?', op:[NUOVA, RISTR, 'Non lo sappiamo ancora']},
+  {parte:'Voi', t:'contatori', k:'chi', q:'Chi vivrà in questa casa?', aiuto:'Contate anche chi arriverà nei prossimi anni.',
+    righe:[['adulti','Adulti'],['ragazzi','Ragazzi'],['bambini','Bambini'],['animali','Animali']],
+    extra:{k:'chi_extra', tit:'Ci sono anche...', op:['Ospiti che si fermano spesso','Genitori anziani, ora o in futuro','Qualcuno che lavora in casa']}},
+  {parte:'Voi', t:'scelta', k:'orizzonte', q:'Che casa sarà per voi?', op:['La nostra prima casa','Ci vivremo per i prossimi 10-15 anni','Ci vivremo qualche anno, poi la venderemo o affitteremo','Una seconda casa','Non lo sappiamo ancora']},
+
+  {parte:'Le giornate', t:'multi', k:'dove', q:'Quando siete a casa, dove passate più tempo?', aiuto:'Scegliete tutte quelle che valgono per voi.', op:['In cucina','A tavola','Sul divano','All\'aperto','In camera','In uno studio']},
+  {parte:'Le giornate', t:'scelta', k:'cucinare', q:'Quanto cucinate?', op:['Ogni giorno, la cucina è il cuore della casa','Il giusto','Poco, ci basta una cucina semplice']},
+  {parte:'Le giornate', t:'scelta', k:'cucina', q:'La cucina la immaginate...', op:['Aperta sul soggiorno','Separata, con una porta','Divisibile quando serve','Non lo sappiamo']},
+  {parte:'Le giornate', t:'scelta', k:'lavoro', q:'Qualcuno lavora da casa?', op:['Sì, ogni giorno','Qualche volta','No']},
+  {parte:'Le giornate', t:'scelta', k:'lavoro_spazio', se:a => a.lavoro && a.lavoro !== 'No', q:'Per lavorare vi serve...', op:['Una stanza chiusa','Basta un angolo tranquillo']},
+  {parte:'Le giornate', t:'scelta', k:'ospiti', q:'Quanto spesso ricevete persone a casa?', op:['Spesso, anche in tanti','Ogni tanto, pochi alla volta','Raramente, la casa è per noi']},
+
+  {parte:'Gli spazi', t:'contatori', k:'prog', q:'Di quante stanze avete bisogno?', aiuto:'Se non lo sapete ancora, lasciate a zero: ne parliamo insieme.',
+    righe:[['camere','Camere da letto'],['bagni','Bagni'],['auto','Posti auto']],
+    campo:{k:'mq', lab:'Superficie indicativa in m²', ph:'Se la sapete'}},
+  {parte:'Gli spazi', t:'multi', k:'indisp', q:'Cosa non può mancare?', aiuto:'Solo le cose a cui non rinuncereste.', op:SPAZI},
+  {parte:'Gli spazi', t:'multi', k:'sogni', q:'E se ci fosse spazio, cosa vi piacerebbe avere?', aiuto:'Qui potete sognare un po\'.', op:a => SPAZI.filter(x => !(a.indisp||[]).includes(x))},
+  {parte:'Gli spazi', t:'testo', se:a => a.tipo === RISTR, q:'Pensando alla casa di oggi...', campi:[
+    {k:'tenere', lab:'Cosa vorreste tenere?', ph:'es. la luce del soggiorno, il pavimento in cotto', area:true},
+    {k:'cambiare', lab:'Cosa non sopportate più?', ph:'es. il bagno troppo piccolo, il corridoio buio', area:true}],
+    nota:'Se vi va, mandateci qualche foto della casa su WhatsApp: ci aiuta molto.'},
+
+  {parte:'Il carattere', t:'multi', k:'parole', max:3, q:'Tre parole per la casa che immaginate', aiuto:'Sceglietene al massimo tre.', op:['Luminosa','Accogliente','Essenziale','Calda','Elegante','Silenziosa','Naturale','Moderna','Senza tempo','Colorata','Intima','Aperta','Pratica','Sorprendente']},
+  {parte:'Il carattere', t:'immagini', k:'foto', q:'Quali di queste immagini sentite vicine?', aiuto:'Toccate quelle che vi piacciono, anche più di una. Non pensateci troppo.',
+    imgs:a => a.tipo === RISTR
+      ? ['interni-minimal','interni-mediterraneo','interni-luxury','esterni-mediterraneo']
+      : ['interni-minimal','esterni-mediterraneo','interni-luxury','esterni-minimal','interni-mediterraneo','esterni-luxury']},
+  {parte:'Il carattere', t:'immagini', k:'pal', alte:true, q:'E quali materiali e colori?', aiuto:'Anche più di una.', imgs:() => ['palette-mediterraneo','palette-minimal','palette-luxury']},
+
+  {parte:'Le priorità', t:'multi', k:'prior', max:3, ordine:true, q:'Cosa conta di più per voi?', aiuto:'Sceglietene tre, partendo dalla più importante.', op:['Luce naturale','Spazi ampi','Bollette leggere','Privacy','Vita all\'aperto','Manutenzione semplice','Tecnologia in casa','Materiali di qualità','Restare nella spesa prevista','Tempi brevi']},
+  {parte:'Le priorità', t:'multi', k:'impianti', q:'Negli impianti, cosa vi interessa?', aiuto:'Se non sapete, toccate l\'ultima: vi consigliamo noi.', op:['Pannelli fotovoltaici','Pompa di calore','Riscaldamento a pavimento','Aria condizionata','Domotica','Allarme e telecamere','Ricarica per auto elettrica','Non sappiamo, consigliateci voi']},
+  {parte:'Le priorità', t:'scelta', k:'tempi', q:'Quando vorreste entrare in casa?', op:['Entro un anno','Tra uno e due anni','Non c\'è fretta','Non lo sappiamo ancora']},
+  {parte:'Le priorità', t:'scelta', k:'budget', q:'Avete già in mente una cifra per i lavori?', op:['Sì, abbiamo una cifra','Abbiamo un\'idea di massima','Preferiamo parlarne a voce'],
+    poi:{quando:['Sì, abbiamo una cifra','Abbiamo un\'idea di massima'], k:'budget_cifra', ph:'Scrivetela pure qui, anche indicativa'}},
+
+  {parte:'Per finire', t:'testo', q:'C\'è qualcosa che non vi abbiamo chiesto?', aiuto:'Un desiderio, un dubbio, una casa che vi è rimasta in mente.', campi:[{k:'altro', area:true, ph:'Scrivete liberamente'}]},
+
+  {t:'fine'}
+];
+
+/* stato */
+let S;
+try{ S = JSON.parse(localStorage.getItem(CHIAVE)) || {}; }catch(e){ S = {}; }
+S.a = S.a || {}; S.passo = S.passo || 0;
+const A = S.a;
+function salva(){ try{ localStorage.setItem(CHIAVE, JSON.stringify(S)); }catch(e){} }
+
+const visibile = p => !p.se || p.se(A);
+const passiVisibili = () => PASSI.map((p,i) => i).filter(i => visibile(PASSI[i]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const opzioni = p => typeof p.op === 'function' ? p.op(A) : p.op;
+
+function haRisposta(p){
+  if(p.t === 'testo') return p.campi.some(c => (A[c.k]||'').trim());
+  if(p.t === 'contatori') return p.righe.some(r => (A[p.k]||{})[r[0]] > 0) || (p.extra && (A[p.extra.k]||[]).length) || (p.campo && (A[p.campo.k]||'').trim());
+  if(p.t === 'multi' || p.t === 'immagini') return (A[p.k]||[]).length > 0;
+  return !!A[p.k];
+}
+
+/* disegno */
+function disegna(){
+  const p = PASSI[S.passo], main = document.getElementById('main');
+  const vis = passiVisibili(), domande = vis.filter(i => PASSI[i].parte), pos = domande.indexOf(S.passo);
+  document.getElementById('testa').style.display = p.t === 'apertura' ? 'none' : '';
+  document.getElementById('parte').textContent = p.parte || (p.t === 'fine' ? 'La vostra scheda' : '');
+  document.getElementById('avanz').style.width = p.t === 'fine' ? '100%' : (pos < 0 ? 0 : (pos / domande.length * 100)) + '%';
+  document.getElementById('nav').classList.toggle('nascosta', p.t === 'apertura' || p.t === 'fine');
+
+  const nuovo = disegna.ultimo !== S.passo; disegna.ultimo = S.passo;
+  let h = '<div class="schermo'+(nuovo?' nuovo':'')+'">';
+  if(p.t === 'apertura'){
+    const ripresa = Object.keys(A).length > 0;
+    h += '<div class="apertura"><img src="'+IMG+'logo.png" alt="Fausto Calvo Architetto">'
+      + '<h1>La casa che<br>immaginate</h1>'
+      + '<p>Prima di disegnarla, vogliamo conoscere voi: come vivete, cosa vi piace, cosa vi serve davvero.</p>'
+      + '<p>Non ci sono risposte giuste. Più siete sinceri, più il progetto vi somiglierà.</p>'
+      + '<div class="fatti"><div><b>Una</b>domanda alla volta</div><div><b>10</b>minuti circa</div><div><b>Solo</b>sul vostro telefono</div></div>'
+      + '<button type="button" class="grande" data-vai="inizia">'+(ripresa ? 'Riprendete da dove eravate' : 'Iniziamo')+'</button></div>';
+  }
+  else if(p.t === 'fine'){
+    h += '<div class="fine-intro"><div class="num">Fatto</div><h2 class="fine-t">Grazie. Ecco la vostra scheda.</h2>'
+      + '<p class="aiuto">Controllatela e mandatela allo studio. Se volete cambiare qualcosa, toccate «modifica».</p></div>'
+      + schedaHTML()
+      + '<div class="azioni"><button type="button" class="pieno" data-vai="wa">Inviate la scheda su WhatsApp</button>'
+      + '<button type="button" data-vai="pdf">Salvatela in PDF o stampatela</button>'
+      + '<button type="button" data-vai="copia">Copiate il testo</button></div><div class="copiato" id="copiato"></div>'
+      + '<p class="grazie">Grazie per il tempo che ci avete dedicato.<br>Ogni risposta ci avvicina alla casa giusta per voi.</p>';
+  }
+  else{
+    h += '<div class="num">'+String(pos+1).padStart(2,'0')+' / '+domande.length+'</div><h1 class="q">'+p.q+'</h1>';
+    if(p.aiuto) h += '<p class="aiuto">'+p.aiuto+'</p>';
+
+    if(p.t === 'scelta'){
+      h += '<div class="opz">' + p.op.map(o => '<button type="button" data-scelta="'+esc(o)+'" class="'+(A[p.k]===o?'on':'')+'">'+esc(o)+'</button>').join('') + '</div>';
+      if(p.poi) h += '<div class="poi'+(p.poi.quando.includes(A[p.k])?' on':'')+'"><input data-campo="'+p.poi.k+'" placeholder="'+esc(p.poi.ph)+'" value="'+esc(A[p.poi.k])+'"></div>';
+    }
+    if(p.t === 'multi'){
+      const sel = A[p.k] || [], pieno = p.max && sel.length >= p.max;
+      h += '<div class="chips">' + opzioni(p).map(o => { const i = sel.indexOf(o);
+        return '<button type="button" data-multi="'+esc(o)+'" class="'+(i>=0?'on':'')+'"'+(pieno && i<0?' disabled':'')+'>'+(p.ordine?'<span class="ord">'+(i+1)+'</span>':'')+esc(o)+'</button>'; }).join('') + '</div>';
+      if(p.max) h += '<p class="conta-max">'+sel.length+' di '+p.max+(pieno?' · per cambiare, togliete prima una scelta':'')+'</p>';
+    }
+    if(p.t === 'contatori'){
+      const v = A[p.k] || {};
+      h += '<div class="contatori">' + p.righe.map(r => '<div class="cont"><span>'+r[1]+'</span><div class="step"><button type="button" data-meno="'+r[0]+'" aria-label="meno">&minus;</button><output>'+(v[r[0]]||0)+'</output><button type="button" data-piu="'+r[0]+'" aria-label="più">+</button></div></div>').join('') + '</div>';
+      if(p.extra){ const sel = A[p.extra.k] || [];
+        h += '<div class="sotto-tit">'+p.extra.tit+'</div><div class="chips">' + p.extra.op.map(o => '<button type="button" data-extra="'+esc(o)+'" class="'+(sel.includes(o)?'on':'')+'">'+esc(o)+'</button>').join('') + '</div>'; }
+      if(p.campo) h += '<div class="campi" style="margin-top:26px"><label>'+p.campo.lab+'<input inputmode="numeric" data-campo="'+p.campo.k+'" placeholder="'+esc(p.campo.ph)+'" value="'+esc(A[p.campo.k])+'"></label></div>';
+    }
+    if(p.t === 'testo'){
+      h += '<div class="campi">' + p.campi.map(c => '<label>'+(c.lab||'')+(c.area
+        ? '<textarea data-campo="'+c.k+'" placeholder="'+esc(c.ph||'')+'">'+esc(A[c.k])+'</textarea>'
+        : '<input data-campo="'+c.k+'" placeholder="'+esc(c.ph||'')+'" value="'+esc(A[c.k])+'">')+'</label>').join('') + '</div>';
+      if(p.nota) h += '<p class="nota-dopo">'+p.nota+'</p>';
+    }
+    if(p.t === 'immagini'){
+      const sel = A[p.k] || [];
+      h += '<div class="galleria'+(p.alte?' alte':'')+'">' + p.imgs(A).map(k => '<button type="button" data-img="'+k+'" class="'+(sel.includes(k)?'on':'')+'" aria-label="Immagine"><img src="'+IMG+k+'.jpg" alt=""><span class="spunta">&#10003;</span></button>').join('') + '</div>';
+    }
+  }
+  h += '</div>';
+  main.innerHTML = h;
+
+  const av = document.getElementById('b-avanti');
+  if(p.parte){ const r = haRisposta(p); av.textContent = r ? 'Avanti' : 'Salta'; av.classList.toggle('salta', !r); }
+  document.getElementById('b-indietro').style.visibility = p.t === 'apertura' ? 'hidden' : '';
+  if(nuovo) window.scrollTo(0, 0);
+}
+
+function aggiornaAvanti(){
+  const p = PASSI[S.passo]; if(!p.parte) return;
+  const av = document.getElementById('b-avanti'), r = haRisposta(p);
+  av.textContent = r ? 'Avanti' : 'Salta'; av.classList.toggle('salta', !r);
+}
+
+function vai(dir){
+  const vis = passiVisibili(); let i = vis.indexOf(S.passo);
+  if(i < 0){ i = vis.findIndex(x => x > S.passo) - (dir > 0 ? 1 : 0); }
+  const n = vis[Math.max(0, Math.min(vis.length - 1, i + dir))];
+  S.passo = n; salva(); disegna();
+}
+function vaiA(parte){ S.passo = PASSI.findIndex(p => p.parte === parte && visibile(p)); salva(); disegna(); }
+
+/* scheda finale */
+const plur = {adulti:['adulto','adulti'], ragazzi:['ragazzo','ragazzi'], bambini:['bambino','bambini'], animali:['animale','animali'], camere:['camera','camere'], bagni:['bagno','bagni'], auto:['posto auto','posti auto']};
+function conta(obj, chiavi){ obj = obj || {}; return chiavi.filter(k => obj[k] > 0).map(k => obj[k] + ' ' + plur[k][obj[k] === 1 ? 0 : 1]).join(', '); }
+const nomeImg = k => { const [g, s] = k.split('-'); return ({esterni:'Esterni', interni:'Interni', palette:'Palette'})[g] + ' ' + STILE[s]; };
+const lista = v => (v||[]).join(', ');
+
+function dati(){
+  const tipo = A.tipo === NUOVA ? 'Casa nuova' : A.tipo === RISTR ? 'Ristrutturazione' : A.tipo;
+  return [
+    {parte:'Voi', tit:'Chi vivrà la casa', righe:[
+      ['Progetto', [tipo, A.mq ? A.mq + ' m²' : ''].filter(Boolean).join(' · ')],
+      ['Persone', conta(A.chi, ['adulti','ragazzi','bambini','animali'])],
+      ['Anche', lista(A.chi_extra)],
+      ['Che casa sarà', A.orizzonte]]},
+    {parte:'Le giornate', tit:'Le giornate', righe:[
+      ['Più tempo', lista(A.dove)],
+      ['Cucinare', A.cucinare],
+      ['Cucina', A.cucina],
+      ['Lavoro da casa', [A.lavoro, A.lavoro && A.lavoro !== 'No' ? A.lavoro_spazio : ''].filter(Boolean).join(' · ')],
+      ['Ospiti', A.ospiti]]},
+    {parte:'Gli spazi', tit:'Gli spazi', righe:[
+      ['Stanze', conta(A.prog, ['camere','bagni','auto'])],
+      ['Indispensabili', lista(A.indisp)],
+      ['Se c\'è spazio', lista((A.sogni||[]).filter(x => !(A.indisp||[]).includes(x)))],
+      ['Da tenere', A.tipo === RISTR ? A.tenere : ''],
+      ['Da cambiare', A.tipo === RISTR ? A.cambiare : '']]},
+    {parte:'Il carattere', tit:'Il carattere', parole:A.parole||[], righe:[
+      ['Immagini scelte', lista((A.foto||[]).map(nomeImg))],
+      ['Materiali', lista((A.pal||[]).map(nomeImg))]], img:[...(A.foto||[]), ...(A.pal||[])]},
+    {parte:'Le priorità', tit:'Le priorità', righe:[
+      ['In ordine', (A.prior||[]).map((x,i) => (i+1)+'. '+x).join('\n')],
+      ['Impianti', lista(A.impianti)],
+      ['Tempi', A.tempi],
+      ['Spesa', [A.budget, A.budget !== 'Preferiamo parlarne a voce' ? A.budget_cifra : ''].filter(Boolean).join(': ')]]},
+    {parte:'Per finire', tit:'Altro da sapere', righe:[['Note', A.altro]]}
+  ];
+}
+
+function schedaHTML(){
+  let h = '<div class="scheda"><div class="scheda-testa"><div><div class="chi">'+(esc(A.nome)||'Senza nome')+'</div><div class="dove">'+esc(A.luogo||'')+'</div></div><img src="'+IMG+'logo.png" alt=""></div>';
+  dati().forEach(b => {
+    const righe = b.righe.filter(r => r[1]);
+    h += '<div class="blocco"><div class="blocco-t"><h3>'+b.tit+'</h3><button type="button" data-modifica="'+b.parte+'">modifica</button></div>';
+    if(b.parole && b.parole.length) h += '<div class="parole">'+b.parole.map(x => '<span>'+esc(x)+'</span>').join('')+'</div>';
+    righe.forEach(r => h += '<div class="riga"><span>'+r[0]+'</span><span>'+esc(r[1])+'</span></div>');
+    if(b.img && b.img.length) h += '<div class="miniature">'+b.img.map(k => '<img src="'+IMG+k+'.jpg" alt="">').join('')+'</div>';
+    if(!righe.length && !(b.parole||[]).length) h += '<div class="vuoto">Nessuna risposta</div>';
+    h += '</div>';
+  });
+  return h + '</div>';
+}
+
+function schedaTesto(){
+  const out = ['*LA CASA CHE IMMAGINIAMO*', (A.nome||'') + (A.luogo ? ' · ' + A.luogo : '')];
+  dati().forEach(b => {
+    const righe = b.righe.filter(r => r[1]);
+    if(!righe.length && !(b.parole||[]).length) return;
+    out.push('', '*' + b.tit.toUpperCase() + '*');
+    if(b.parole && b.parole.length) out.push('Tre parole: ' + b.parole.join(', '));
+    righe.forEach(r => out.push(r[0] + ': ' + r[1]));
+  });
+  return out.join('\n');
+}
+
+/* eventi */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const p = PASSI[S.passo], d = b.dataset;
+  if(b.id === 'b-avanti') return vai(1);
+  if(b.id === 'b-indietro') return vai(-1);
+  if(d.vai === 'inizia'){ if(S.passo === 0) S.passo = 1; salva(); return disegna(); }
+  if(d.vai === 'wa') return window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(schedaTesto()), '_blank');
+  if(d.vai === 'pdf') return window.print();
+  if(d.vai === 'copia'){ navigator.clipboard.writeText(schedaTesto()).then(() => document.getElementById('copiato').textContent = 'Testo copiato.'); return; }
+  if(d.modifica) return vaiA(d.modifica);
+
+  if(d.scelta !== undefined){
+    A[p.k] = A[p.k] === d.scelta ? '' : d.scelta; salva();
+    const apre = p.poi && p.poi.quando.includes(A[p.k]);
+    disegna(); if(apre) document.querySelector('.poi input').focus(); return;
+  }
+  if(d.multi !== undefined){
+    const sel = A[p.k] = A[p.k] || [], i = sel.indexOf(d.multi);
+    if(i >= 0) sel.splice(i, 1); else if(!p.max || sel.length < p.max) sel.push(d.multi);
+    salva(); return disegna();
+  }
+  if(d.extra !== undefined){
+    const sel = A[p.extra.k] = A[p.extra.k] || [], i = sel.indexOf(d.extra);
+    if(i >= 0) sel.splice(i, 1); else sel.push(d.extra);
+    salva(); return disegna();
+  }
+  if(d.img){
+    const sel = A[p.k] = A[p.k] || [], i = sel.indexOf(d.img);
+    if(i >= 0) sel.splice(i, 1); else sel.push(d.img);
+    b.classList.toggle('on', i < 0); salva(); return aggiornaAvanti();
+  }
+  if(d.piu || d.meno){
+    const o = A[p.k] = A[p.k] || {}, k = d.piu || d.meno;
+    o[k] = Math.max(0, Math.min(20, (o[k]||0) + (d.piu ? 1 : -1)));
+    b.parentElement.querySelector('output').textContent = o[k];
+    salva(); return aggiornaAvanti();
+  }
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset.campo; if(!k) return;
+  A[k] = e.target.value; salva(); aggiornaAvanti();
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && PASSI[S.passo].parte){ e.preventDefault(); vai(1); }
+});
+
+if(!PASSI[S.passo] || !visibile(PASSI[S.passo])) S.passo = 0;
+disegna();
+</script>
+</body>
+</html>

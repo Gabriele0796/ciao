@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Fausto Calvo Architetto · Questionario informativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--fondo:#f4f4f2;--carta:#ffffff;--testo:#161616;--grigio:#55554f;--tenue:#8a8a85;--linea:#dcdcd8;--banda:#e3e3e0;--nero:#111111;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost','Avenir Next',Arial,sans-serif;font-weight:400;background:var(--fondo);color:var(--testo);line-height:1.45;}
+.display{font-family:'Jost',sans-serif;font-style:normal;font-weight:400;}
+button{font-family:inherit;cursor:pointer;}
+
+/* testata */
+.top{background:var(--carta);border-bottom:1px solid var(--linea);text-align:center;padding:26px 20px 22px;}
+.top img{width:min(230px,62vw);height:auto;display:block;margin:0 auto;}
+.top h1{font-size:2rem;margin-top:14px;}
+.barra{position:sticky;top:0;z-index:5;background:var(--carta);border-bottom:1px solid var(--linea);}
+.barra div{height:3px;background:var(--nero);width:0;transition:width .3s;}
+.barra span{display:block;max-width:760px;margin:0 auto;padding:7px 20px;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio);}
+
+main{max-width:760px;margin:0 auto;padding:22px 16px 60px;}
+.intro{font-size:1rem;color:var(--testo);margin:6px 4px 22px;}
+.intro p+p{margin-top:8px;color:var(--grigio);font-size:.92rem;}
+
+/* sezioni */
+.sez{background:var(--carta);border:1px solid var(--linea);margin-bottom:18px;counter-increment:sez;}
+.sez.nascosta{display:none;}
+.sez-t{display:flex;align-items:center;gap:12px;background:var(--banda);padding:12px 16px;}
+.sez-t svg{width:26px;height:26px;flex:none;}
+.sez-t h2{font-size:.95rem;font-weight:700;letter-spacing:.02em;}
+.sez-t h2::before{content:counter(sez, decimal-leading-zero) " · ";font-weight:600;color:var(--grigio);}
+.sez.senza-num{counter-increment:none;}
+.sez.senza-num .sez-t h2::before{content:none;}
+.sez-sotto{padding:10px 16px 0;font-size:.85rem;color:var(--grigio);font-style:italic;}
+.righe{padding:4px 16px 6px;}
+body{counter-reset:sez;}
+
+.riga{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:11px 0;border-bottom:1px solid #eeeeeb;}
+.riga:last-child{border-bottom:none;}
+.riga.cond{padding-left:18px;border-left:2px solid var(--banda);margin-left:2px;}
+.riga.nascosta{display:none;}
+.voce{flex:1 1 140px;min-width:0;}
+.voce b{font-weight:600;font-size:.98rem;}
+.voce small{display:block;color:var(--grigio);font-size:.8rem;font-style:italic;}
+.sn{display:flex;gap:6px;flex:none;}
+.sn button{min-width:58px;padding:9px 12px;border:1px solid var(--linea);background:var(--carta);color:var(--testo);font-size:.9rem;font-weight:600;border-radius:2px;}
+.sn button.on{background:var(--nero);border-color:var(--nero);color:#fff;}
+.sn .b-gia{display:none;}
+body.t-ristrutturazione .sn .b-gia{display:inline-block;}
+.extra{flex-basis:100%;display:none;gap:10px 18px;flex-wrap:wrap;align-items:center;}
+.riga.si .extra{display:flex;}
+.riga.num-solo .extra{display:flex;flex-basis:auto;}
+.campo-l{font-size:.78rem;font-weight:600;color:var(--grigio);text-transform:uppercase;letter-spacing:.06em;}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--linea);}
+.stepper button{width:40px;height:38px;border:none;background:var(--carta);font-size:1.2rem;color:var(--testo);}
+.stepper output{min-width:34px;text-align:center;font-weight:700;font-size:1.05rem;}
+.piano{width:150px;padding:8px 10px;border:1px solid var(--linea);font:inherit;font-size:.9rem;}
+.link{background:none;border:none;color:var(--grigio);font-size:.8rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:2px 0;}
+.nota-w{flex-basis:100%;}
+.nota-w .link{display:inline-block;font-size:.76rem;color:var(--tenue);}
+.nota-w textarea{display:none;}
+.nota-w.aperta .link{display:none;}
+.nota-w.aperta textarea{display:block;}
+textarea{width:100%;font:inherit;font-size:.92rem;padding:9px 11px;border:1px solid var(--linea);resize:vertical;background:#fbfbfa;}
+textarea:focus,input:focus{outline:none;border-color:var(--nero);}
+.sottotit{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio);padding:16px 0 2px;}
+.richieste{padding:6px 16px 16px;}
+.richieste label{display:block;font-size:.82rem;font-style:italic;color:var(--grigio);margin-bottom:6px;}
+
+/* informazioni generali */
+.campi{padding:14px 16px 16px;display:grid;gap:12px;}
+.campi label,.campi .lab{display:flex;flex-direction:column;gap:5px;font-size:.74rem;font-weight:600;color:var(--grigio);text-transform:uppercase;letter-spacing:.06em;}
+.campi input{font:inherit;font-size:1rem;text-transform:none;letter-spacing:0;color:var(--testo);padding:10px 12px;border:1px solid var(--linea);}
+.tipi{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.tipi button{padding:14px 10px;border:1px solid var(--linea);background:var(--carta);font-size:.95rem;font-weight:600;color:var(--testo);}
+.tipi button.on{background:var(--nero);color:#fff;border-color:var(--nero);}
+.attesa{background:var(--carta);border:1px dashed var(--tenue);padding:18px;text-align:center;color:var(--grigio);font-size:.92rem;margin-bottom:18px;}
+body.ha-tipo .attesa{display:none;}
+
+/* stili */
+.stili-g{padding:22px 16px 6px;border-top:1px solid var(--linea);}
+.stili-g:first-of-type{border-top:none;}
+.g-testa{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.g-testa h3{font-size:1.7rem;font-weight:400;line-height:1.1;}
+.g-testa span{font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grigio);}
+.g-scala{font-size:.82rem;color:var(--grigio);margin:6px 0 16px;}
+.g-scala b{color:var(--testo);}
+.stili-row{display:flex;flex-direction:column;gap:12px;}
+.stile{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:start;padding:12px;background:var(--fondo);border:1px solid var(--linea);}
+.stile.votato{border-color:var(--nero);}
+.foto{display:block;padding:0;border:none;background:none;width:100%;cursor:zoom-in;}
+.foto img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;}
+.stile.palette .foto img{aspect-ratio:3/4;}
+.st-dx{min-width:0;}
+.stile .nome{font-size:1.3rem;line-height:1.15;}
+.mio{font-size:.76rem;color:var(--tenue);margin:3px 0 10px;}
+.mio.fatto{color:var(--testo);}
+.voti{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:220px;}
+.voti button{aspect-ratio:1/1;border:1px solid var(--linea);border-radius:50%;background:var(--carta);font-size:.8rem;font-weight:500;color:var(--grigio);padding:0;}
+.voti button.on{background:var(--nero);color:#fff;border-color:var(--nero);font-weight:700;}
+.stili-g.nascosta{display:none;}
+#zoom{position:fixed;inset:0;background:rgba(20,20,20,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;cursor:zoom-out;}
+#zoom.on{display:flex;}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain;}
+#zoom span{position:absolute;top:14px;right:18px;color:#fff;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;}
+@media (min-width:700px){.stili-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}.stile{display:block;}.voti{max-width:none;}.stile .nome{margin-top:10px;font-size:1.2rem;}.foto img,.stile.palette .foto img{aspect-ratio:1/1;}}
+
+/* chiusura e riepilogo */
+.grazie{text-align:center;font-style:italic;font-weight:600;padding:22px 12px 8px;line-height:1.6;}
+.azioni{display:flex;flex-direction:column;gap:10px;margin:18px 0;}
+.btn{padding:15px 18px;border:1px solid var(--nero);background:var(--carta);color:var(--testo);font-size:1rem;font-weight:700;border-radius:2px;}
+.btn.pri{background:var(--nero);color:#fff;}
+#riepilogo{display:none;}
+#riepilogo.aperto{display:block;}
+#riepilogo pre{white-space:pre-wrap;font-family:inherit;font-size:.88rem;line-height:1.55;padding:16px;background:#fbfbfa;max-height:420px;overflow:auto;border-top:1px solid var(--linea);}
+.mancano{padding:12px 16px;font-size:.85rem;color:var(--grigio);}
+.mancano b{color:var(--testo);}
+.salvato{font-size:.8rem;color:var(--grigio);text-align:center;}
+footer{text-align:center;font-size:.8rem;color:var(--grigio);padding:10px 16px 40px;line-height:1.7;}
+footer .link{font-size:.85rem;color:var(--testo);}
+
+/* versione su carta: solo in stampa */
+#carta{display:none;}
+@media print{
+  @page{size:A4;margin:13mm 14mm;}
+  body{background:#fff;}
+  .top,.barra,main,footer,#zoom{display:none !important;}
+  #carta{display:block;font-family:Arial,Helvetica,sans-serif;color:#000;font-size:10pt;}
+}
+#carta .c-cop{text-align:center;margin-bottom:14px;}
+#carta .c-cop img{width:150px;}
+#carta .c-cop h1{font-family:Arial,sans-serif;font-style:normal;font-size:17pt;margin-top:6px;}
+#carta .c-studio{font-size:8.5pt;color:#444;margin-top:2px;}
+#carta .c-intro{font-style:italic;margin:10px 0 12px;}
+#carta .c-info{margin-bottom:12px;}
+#carta .c-info div{display:flex;gap:6px;margin:5px 0;}
+#carta .c-info span{flex:1;border-bottom:1px solid #000;min-height:15px;font-weight:700;}
+#carta .c-box{display:inline-block;width:11px;height:11px;border:1px solid #000;margin:0 4px 0 12px;vertical-align:-1px;text-align:center;line-height:10px;font-size:9pt;font-weight:700;}
+#carta table{width:100%;border-collapse:collapse;margin-bottom:12px;break-inside:avoid;page-break-inside:avoid;}
+#carta th,#carta td{border:1px solid #000;padding:3px 5px;vertical-align:top;}
+#carta th{background:#d9d9d9;text-align:center;font-size:8.5pt;}
+#carta th.c-tit{text-align:left;font-size:10pt;}
+#carta th.c-tit svg{width:15px;height:15px;vertical-align:-3px;margin-right:5px;}
+#carta td.c-x{width:34px;text-align:center;font-weight:700;}
+#carta td.c-n{width:48px;text-align:center;font-weight:700;}
+#carta td.c-nota{width:30%;font-size:8.5pt;}
+#carta td.c-grigia{background:#eee;}
+#carta td small{font-style:italic;font-weight:400;color:#333;}
+#carta tr.c-sub td:first-child{padding-left:16px;}
+#carta tr.c-st td{background:#f0f0f0;font-weight:700;font-size:8.5pt;text-transform:uppercase;}
+#carta td.c-ric{height:52px;font-style:italic;font-size:8.5pt;}
+#carta td.c-ric b{font-style:normal;display:block;margin-top:2px;}
+#carta .c-avviso{font-size:8.5pt;font-style:italic;margin:-2px 0 4px;}
+#carta .c-stili{break-before:page;page-break-before:always;}
+#carta .c-stili h2{font-size:10pt;background:#d9d9d9;padding:3px 6px;margin:10px 0 8px;}
+#carta .c-row{display:flex;gap:10px;}
+#carta .c-st1{flex:1;text-align:center;}
+#carta .c-st1 b{font-style:italic;font-weight:400;font-size:11pt;}
+#carta .c-st1 img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;margin:3px 0;}
+#carta .c-pal img{aspect-ratio:auto;height:200px;}
+#carta .c-num{font-size:8.5pt;letter-spacing:1px;}
+#carta .c-num i{font-style:normal;display:inline-block;width:14px;}
+#carta .c-num i.on{border:1.5px solid #000;border-radius:50%;font-weight:700;}
+#carta .c-fine{text-align:center;font-style:italic;font-weight:700;margin-top:18px;line-height:1.6;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <img src="img/logo.png" alt="Fausto Calvo · Architetto · architettura e interior design">
+  <h1 class="display">Questionario informativo</h1>
+</header>
+<div class="barra"><div id="avanz"></div><span id="avanz-t">Iniziamo</span></div>
+
+<main id="app">
+  <div class="intro">
+    <p>Compilate questo questionario per aiutarci a capire le vostre esigenze e sviluppare un progetto in linea con ciò che desiderate.</p>
+    <p>Toccate Sì o No. Se una voce non vi riguarda, saltatela. Le risposte restano salvate su questo dispositivo: potete chiudere e riprendere quando volete.</p>
+  </div>
+
+  <section class="sez senza-num">
+    <div class="sez-t"><h2>Informazioni generali</h2></div>
+    <div class="campi">
+      <label>Nome e cognome<input data-info="nome" autocomplete="name"></label>
+      <label>Indirizzo dell'intervento<input data-info="indirizzo"></label>
+      <label>Superficie indicativa dell'intervento (m²)<input data-info="mq" inputmode="decimal" placeholder="es. 180"></label>
+      <div class="lab">Tipologia di progetto
+        <div class="tipi"><button type="button" data-tipo="nuova">Nuova costruzione</button><button type="button" data-tipo="ristrutturazione">Ristrutturazione</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="attesa">Scegliete la tipologia di progetto: le domande si adattano al vostro caso.</div>
+  <div id="sezioni"></div>
+
+  <section class="sez senza-num" id="sez-fine" style="display:none">
+    <div class="grazie">Grazie per averci dedicato questo tempo prezioso: ogni vostra scelta ci avvicina a immaginare e progettare la casa dei vostri sogni.<br>Non vediamo l'ora di trasformare tutto questo in realtà.</div>
+    <div class="righe">
+      <div class="azioni">
+        <button class="btn pri" id="b-ripilogo">Vedi il riepilogo</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez senza-num" id="riepilogo">
+    <div class="sez-t"><h2>Il vostro riepilogo</h2></div>
+    <div class="mancano" id="mancano"></div>
+    <pre id="testo-r"></pre>
+    <div class="righe">
+      <div class="azioni">
+        <button class="btn pri" id="b-wa">Mandatelo a Fausto su WhatsApp</button>
+        <button class="btn" id="b-pdf">Salvatelo in PDF</button>
+        <button class="btn" id="b-copia">Copiate il testo</button>
+      </div>
+      <p class="salvato" id="msg"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <b>Fausto Calvo Architetto Studio</b><br>
+  Via Vincenzo Florio · 97013 Comiso (RG)<br>
+  +39 338 245 0447 · faustocalvoarchitetto.com<br><br>
+  <button class="link" id="b-vuoto">Preferite la carta? Stampate il modulo vuoto</button>
+</footer>
+
+<div id="carta"></div>
+<div id="zoom" aria-hidden="true"><span>Tocca per chiudere</span><img alt=""></div>
+
+<script>
+const WA = '393382450447';
+const CHIAVE = 'fc-questionario-v1';
+
+const ICONE = {
+  casa:'<path d="M3 21V9.5L12 3l9 6.5V21z"/><path d="M9 21v-6h6v6"/>',
+  divano:'<path d="M5 11V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/><path d="M3 11a2 2 0 0 1 2 2v1h14v-1a2 2 0 1 1 2 2v3H3v-3a2 2 0 0 1 0-4z"/><path d="M6 18v2M18 18v2"/>',
+  letto:'<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+  goccia:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+  onde:'<path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 13c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  servizio:'<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8M7 16h10"/>',
+  albero:'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M8 21h8"/>',
+  fulmine:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M13 6l-4 7h4l-2 5 5-8h-4l1-4z"/>',
+  occhio:'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
+};
+const svg = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONE[n]+'</svg>';
+
+/* Le domande sono quelle dei questionari di Fausto (versione villa e versione ristrutturazione), unite.
+   k:'num' = solo numero; n = chiede anche quanti; se = compare solo se l'altra voce è Sì. */
+const SEZ = [
+ {id:'edificio', titolo:"Caratteristiche generali dell'edificio", icona:'casa', solo:'nuova',
+  ric:"Richieste particolari per l'edificio", righe:[
+  {id:'piani', t:'Piani fuori terra', h:'piano terra, piano primo…', k:'num', n:'Quanti piani?'},
+  {id:'interrato', t:'Piano interrato'},
+  {id:'sottotetto', t:'Sottotetto abitabile', h:'inclinato'},
+  {id:'copertura', t:'Copertura piana praticabile'},
+  {id:'ascensore', t:'Ascensore'},
+  {id:'box', t:'Box auto / posti auto', n:'Quanti posti?'}
+ ]},
+ {id:'giorno', titolo:'Zona giorno e convivialità', icona:'divano',
+  ric:'Richieste particolari per la zona giorno e convivialità', righe:[
+  {id:'armadio', t:'Armadio guardaroba di ingresso'},
+  {id:'openspace', t:'Cucina / living open-space'},
+  {id:'cucina_sep', t:'Cucina separata'},
+  {id:'pranzo', t:'Sala da pranzo dedicata'},
+  {id:'dispensa', t:'Dispensa / ripostiglio'},
+  {id:'camino', t:'Camino'},
+  {id:'living2', t:'Zona living secondaria'}
+ ]},
+ {id:'notte', titolo:'Zona notte e ambienti privati', icona:'letto',
+  ric:'Richieste particolari per la zona notte e gli ambienti privati', righe:[
+  {id:'suite', t:'Suite principale', h:'camera matrimoniale', n:'Quante?'},
+  {id:'cabina', t:'Cabina armadio in suite', se:'suite'},
+  {id:'doppie', t:'Camere doppie', n:'Quante?'},
+  {id:'singole', t:'Camere singole', n:'Quante?'},
+  {id:'ospiti', t:'Camere ospiti', n:'Quante?'}
+ ]},
+ {id:'bagni', titolo:'Bagni', icona:'goccia', sotto:'Tutti i bagni sono qui, così è più facile contarli.',
+  ric:'Richieste particolari per i bagni', righe:[
+  {id:'b_suite', t:'Bagno in suite', se:'suite'},
+  {id:'b_suite_vasca', t:'Vasca nel bagno in suite', se:'b_suite'},
+  {id:'b_suite_bidet', t:'Bidet nel bagno in suite', se:'b_suite'},
+  {id:'b_singole', t:'Bagno nelle camere singole', se:'singole'},
+  {id:'b_ospiti', t:'Bagno nella camera ospiti', se:'ospiti'},
+  {id:'b_completi', t:'Altri bagni completi', h:'oltre a quelli in camera', n:'Quanti?'},
+  {id:'b_vasca', t:'Vasca negli altri bagni', se:'b_completi'},
+  {id:'b_bidet', t:'Bidet negli altri bagni', se:'b_completi'},
+  {id:'b_cortesia', t:'Bagno di cortesia in zona giorno', h:'solo wc e lavabo'}
+ ]},
+ {id:'benessere', titolo:'Benessere, relax e intrattenimento', icona:'onde', sotto:'Dove possibile.',
+  ric:'Richieste particolari per benessere, relax e intrattenimento', righe:[
+  {id:'piscina_int', t:'Piscina interna'},
+  {id:'spa', t:'Spa'},
+  {id:'sauna', t:'Sauna'},
+  {id:'palestra', t:'Palestra'},
+  {id:'cinema', t:'Sala cinema'},
+  {id:'hobby', t:'Sala hobby', h:'nella nota scrivete per quale attività'},
+  {id:'vini', t:'Cantina vini'}
+ ]},
+ {id:'servizio', titolo:'Ambienti di servizio e accessori', icona:'servizio', piano:true,
+  ric:'Richieste particolari per gli ambienti di servizio e accessori', righe:[
+  {id:'lavanderia', t:'Lavanderia'},
+  {id:'ripostigli', t:'Ripostigli'},
+  {id:'locale_tecnico', t:'Locale tecnico'},
+  {id:'cantina', t:'Cantina o deposito'}
+ ]},
+ {id:'esterni', titolo:'Spazi esterni e pertinenze', icona:'albero', sotto:'Compilate solo se ci sono spazi esterni.',
+  ric:'Richieste particolari per gli spazi esterni e le pertinenze', righe:[
+  {id:'piscina_est', t:'Piscina esterna'},
+  {id:'solarium', t:'Solarium'},
+  {id:'verande', t:'Verande'},
+  {id:'pergolati', t:'Pergolati', h:'frangisole'},
+  {id:'cucina_est', t:'Cucina esterna'},
+  {id:'barbecue', t:'Area barbecue'},
+  {id:'giardino', t:'Giardino'}
+ ]},
+ {id:'impianti', titolo:'Impianti e dotazioni', icona:'fulmine', gia:true,
+  sotto:'Per le ristrutturazioni potete indicare anche quello che c\'è già.',
+  ric:'Richieste particolari per impianti e dotazioni', righe:[
+  {k:'tit', t:'Riscaldamento'},
+  {id:'risc_pav', t:'A pavimento', h:'radiante sotto il pavimento', g:'Riscaldamento'},
+  {id:'risc_fan', t:'A fan-coil', h:'da terra', g:'Riscaldamento'},
+  {id:'risc_can', t:'Canalizzato', h:'in controsoffitto', g:'Riscaldamento'},
+  {id:'risc_rad', t:'A radiatori', h:'termosifoni', g:'Riscaldamento'},
+  {k:'tit', t:'Raffrescamento'},
+  {id:'raff_pav', t:'A pavimento', h:'radiante sotto il pavimento', g:'Raffrescamento'},
+  {id:'raff_fan', t:'A fan-coil', h:'da terra', g:'Raffrescamento'},
+  {id:'raff_can', t:'Canalizzato', h:'in controsoffitto', g:'Raffrescamento'},
+  {id:'raff_split', t:'Con split', h:'condizionatori', g:'Raffrescamento'},
+  {k:'tit', t:'Altre dotazioni'},
+  {id:'fotovoltaico', t:'Impianto fotovoltaico'},
+  {id:'allarme', t:'Impianto di allarme'},
+  {id:'telecamere', t:'Impianto di telecamere'},
+  {id:'domotica', t:'Domotica'}
+ ]}
+];
+const STILI = [
+ {id:'esterni', titolo:'Esterni · stile di ispirazione', solo:'nuova'},
+ {id:'interni', titolo:'Interni · stile di ispirazione'},
+ {id:'palette', titolo:'Palette di ispirazione'}
+];
+const NOMI_STILE = {mediterraneo:'Mediterraneo', minimal:'Minimal', luxury:'Luxury'};
+
+const RIGHE = {};
+SEZ.forEach(s => s.righe.forEach(r => { if(r.id){ r.sez = s; RIGHE[r.id] = r; } }));
+const nomeR = r => r.g ? r.g + ' ' + r.t.charAt(0).toLowerCase() + r.t.slice(1) : r.t;
+
+/* stato salvato sul dispositivo */
+function carica(){
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch(e){}
+  s.info = s.info || {}; s.r = s.r || {}; s.ric = s.ric || {}; s.voti = s.voti || {}; s.noteAperte = s.noteAperte || {};
+  return s;
+}
+let S = carica();
+function salva(){ try { localStorage.setItem(CHIAVE, JSON.stringify(S)); } catch(e){} }
+const R = id => (S.r[id] = S.r[id] || {});
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* disegno del modulo online */
+function stepper(id, campo){
+  return '<span class="stepper" data-id="'+id+'"><button type="button" data-step="-1" aria-label="meno">−</button><output>0</output><button type="button" data-step="1" aria-label="più">+</button></span>';
+}
+function rigaHTML(s, r){
+  if(r.k === 'tit') return '<div class="sottotit">'+r.t+'</div>';
+  let h = '<div class="riga'+(r.se?' cond':'')+(r.k==='num'?' num-solo':'')+'" data-id="'+r.id+'">';
+  h += '<div class="voce"><b>'+r.t+'</b>'+(r.h?'<small>'+r.h+'</small>':'')+'</div>';
+  if(r.k === 'num'){
+    h += '<div class="extra"><span class="campo-l">'+r.n+'</span>'+stepper(r.id)+'</div>';
+  } else {
+    h += '<div class="sn"><button type="button" data-v="si">Sì</button><button type="button" data-v="no">No</button>'+(s.gia?'<button type="button" data-v="gia" class="b-gia">C\'è già</button>':'')+'</div>';
+    if(r.n || s.piano){
+      h += '<div class="extra">';
+      if(r.n) h += '<span class="campo-l">'+r.n+'</span>'+stepper(r.id);
+      if(s.piano) h += '<span class="campo-l">Piano preferito</span><input class="piano" data-piano="'+r.id+'" placeholder="es. piano terra">';
+      h += '</div>';
+    }
+  }
+  h += '<div class="nota-w"><button type="button" class="link" data-apri="'+r.id+'">+ nota</button><textarea rows="2" data-nota="'+r.id+'" placeholder="Scrivete qui un dettaglio, es. a scomparsa, piccola, vicino alla cucina"></textarea></div>';
+  return h + '</div>';
+}
+function disegna(){
+  let h = '';
+  SEZ.forEach(s => {
+    h += '<section class="sez" data-sez="'+s.id+'"'+(s.solo?' data-solo="'+s.solo+'"':'')+'>';
+    h += '<div class="sez-t">'+svg(s.icona)+'<h2>'+s.titolo+'</h2></div>';
+    if(s.sotto) h += '<div class="sez-sotto">'+s.sotto+'</div>';
+    h += '<div class="righe">'+s.righe.map(r => rigaHTML(s, r)).join('')+'</div>';
+    h += '<div class="richieste"><label>'+s.ric+':</label><textarea rows="3" data-ric="'+s.id+'"></textarea></div>';
+    h += '</section>';
+  });
+  h += '<section class="sez" data-sez="stili"><div class="sez-t">'+svg('occhio')+'<h2>Stili e preferenze</h2></div>';
+  h += '<div class="sez-sotto">Date un punteggio da 1 a 10 a ciascuna immagine, per aiutarci a definire il progetto più adatto alle vostre aspettative. Le immagini sono ispirazionali e tratte da progetti contemporanei internazionali.</div>';
+  STILI.forEach(g => {
+    const [tit, sotto] = g.titolo.split(' · ');
+    h += '<div class="stili-g" data-gruppo="'+g.id+'"'+(g.solo?' data-solo="'+g.solo+'"':'')+'><div class="g-testa"><h3 class="display">'+tit+'</h3>'+(sotto?'<span>'+sotto+'</span>':'')+'</div>';
+    h += '<div class="g-scala">Un voto per ogni immagine: <b>1</b> per niente, <b>10</b> moltissimo</div><div class="stili-row">';
+    Object.keys(NOMI_STILE).forEach(k => {
+      const key = g.id+'-'+k;
+      h += '<div class="stile'+(g.id==='palette'?' palette':'')+'"><button type="button" class="foto" data-zoom="img/'+key+'.jpg" aria-label="Ingrandisci"><img src="img/'+key+'.jpg" alt="'+g.titolo+': '+NOMI_STILE[k]+'" loading="lazy"></button>';
+      h += '<div class="st-dx"><div class="nome display">'+NOMI_STILE[k]+'</div><div class="mio" data-mio="'+key+'"></div>';
+      h += '<div class="voti" data-voto="'+key+'">';
+      for(let i=1;i<=10;i++) h += '<button type="button" data-n="'+i+'">'+i+'</button>';
+      h += '</div></div></div>';
+    });
+    h += '</div></div>';
+  });
+  h += '</section>';
+  document.getElementById('sezioni').innerHTML = h;
+
+  document.querySelectorAll('[data-info]').forEach(i => i.value = S.info[i.dataset.info] || '');
+  document.querySelectorAll('[data-nota]').forEach(t => t.value = (S.r[t.dataset.nota]||{}).nota || '');
+  document.querySelectorAll('[data-piano]').forEach(t => t.value = (S.r[t.dataset.piano]||{}).piano || '');
+  document.querySelectorAll('[data-ric]').forEach(t => t.value = S.ric[t.dataset.ric] || '');
+}
+
+/* visibilità e stato dei pulsanti */
+const visibileSez = s => !s.solo || S.info.tipo === s.solo;
+function visibileRiga(r){
+  if(!visibileSez(r.sez)) return false;
+  if(r.se){ const p = RIGHE[r.se]; return visibileRiga(p) && (S.r[r.se]||{}).v === 'si'; }
+  return true;
+}
+const risposta = r => { const x = S.r[r.id]||{}; return r.k === 'num' ? (x.n > 0) : !!x.v; };
+
+function aggiorna(){
+  const tipo = S.info.tipo;
+  document.body.classList.toggle('ha-tipo', !!tipo);
+  document.body.classList.toggle('t-ristrutturazione', tipo === 'ristrutturazione');
+  document.querySelectorAll('[data-tipo]').forEach(b => b.classList.toggle('on', b.dataset.tipo === tipo));
+  document.querySelectorAll('.sez[data-sez]').forEach(el => {
+    const s = SEZ.find(x => x.id === el.dataset.sez);
+    el.classList.toggle('nascosta', !tipo || (s ? !visibileSez(s) : false));
+  });
+  document.querySelectorAll('.stili-g').forEach(el => el.classList.toggle('nascosta', !!el.dataset.solo && tipo !== el.dataset.solo));
+  document.getElementById('sez-fine').style.display = tipo ? '' : 'none';
+
+  document.querySelectorAll('.riga').forEach(el => {
+    const r = RIGHE[el.dataset.id], x = S.r[r.id] || {};
+    el.classList.toggle('nascosta', !visibileRiga(r));
+    el.classList.toggle('si', x.v === 'si');
+    el.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === x.v));
+    const st = el.querySelector('.stepper output'); if(st) st.textContent = x.n || 0;
+    el.querySelector('.nota-w').classList.toggle('aperta', !!(x.nota || S.noteAperte[r.id]));
+  });
+  document.querySelectorAll('.voti').forEach(v => v.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.n === S.voti[v.dataset.voto])));
+  document.querySelectorAll('[data-mio]').forEach(m => { const n = S.voti[m.dataset.mio]; m.innerHTML = n ? 'Il vostro voto: <b>'+n+'</b>' : 'Da votare'; m.classList.toggle('fatto', !!n); m.closest('.stile').classList.toggle('votato', !!n); });
+
+  const vis = Object.values(RIGHE).filter(visibileRiga);
+  const fatte = vis.filter(risposta).length;
+  const pc = tipo && vis.length ? Math.round(fatte / vis.length * 100) : 0;
+  document.getElementById('avanz').style.width = pc + '%';
+  document.getElementById('avanz-t').textContent = tipo ? 'Risposte date: ' + fatte + ' su ' + vis.length : 'Iniziamo';
+}
+
+/* eventi */
+document.addEventListener('click', e => {
+  if(e.target.closest('#zoom')){ document.getElementById('zoom').classList.remove('on'); return; }
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.zoom){ const z = document.getElementById('zoom'); z.querySelector('img').src = b.dataset.zoom; z.classList.add('on'); return; }
+  if(b.dataset.tipo){ S.info.tipo = S.info.tipo === b.dataset.tipo ? '' : b.dataset.tipo; }
+  else if(b.dataset.v){ const id = b.closest('.riga').dataset.id, x = R(id); x.v = x.v === b.dataset.v ? '' : b.dataset.v; if(x.v === 'si' && RIGHE[id].n && !x.n) x.n = 1; }
+  else if(b.dataset.step){ const id = b.closest('.stepper').dataset.id, x = R(id); x.n = Math.max(0, (x.n||0) + (+b.dataset.step)); if(RIGHE[id].k !== 'num' && x.n > 0) x.v = 'si'; }
+  else if(b.dataset.apri){ S.noteAperte[b.dataset.apri] = true; salva(); aggiorna(); const t = document.querySelector('[data-nota="'+b.dataset.apri+'"]'); if(t) t.focus(); return; }
+  else if(b.dataset.n){ const k = b.parentElement.dataset.voto, n = +b.dataset.n; S.voti[k] = S.voti[k] === n ? 0 : n; }
+  else return;
+  salva(); aggiorna();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(t.dataset.info) S.info[t.dataset.info] = t.value;
+  else if(t.dataset.nota) R(t.dataset.nota).nota = t.value;
+  else if(t.dataset.piano) R(t.dataset.piano).piano = t.value;
+  else if(t.dataset.ric) S.ric[t.dataset.ric] = t.value;
+  else return;
+  salva();
+});
+
+/* riepilogo in testo, per WhatsApp e per la copia */
+function dettaglio(r, x){
+  const d = [];
+  if(x.n && r.n) d.push(x.n);
+  if(x.piano) d.push('piano: ' + x.piano.trim());
+  if(x.nota && x.nota.trim()) d.push(x.nota.trim());
+  return d.length ? ' (' + d.join(', ') + ')' : '';
+}
+function testoRiepilogo(){
+  const I = S.info, out = [];
+  out.push('*QUESTIONARIO INFORMATIVO*');
+  out.push('Nome: ' + (I.nome || ''));
+  out.push('Indirizzo: ' + (I.indirizzo || ''));
+  out.push('Tipologia: ' + (I.tipo === 'nuova' ? 'Nuova costruzione' : I.tipo === 'ristrutturazione' ? 'Ristrutturazione' : ''));
+  out.push('Superficie: ' + (I.mq ? I.mq + ' m² circa' : ''));
+  SEZ.filter(visibileSez).forEach(s => {
+    const si = [], gia = [], no = [];
+    s.righe.forEach(r => {
+      if(!r.id || !visibileRiga(r)) return;
+      const x = S.r[r.id] || {};
+      if(r.k === 'num'){ if(x.n) si.push(r.t + ': ' + x.n + dettaglio({}, x)); return; }
+      if(x.v === 'si') si.push(nomeR(r) + dettaglio(r, x));
+      else if(x.v === 'gia') gia.push(nomeR(r) + dettaglio(r, x));
+      else if(x.v === 'no') no.push(nomeR(r) + (x.nota && x.nota.trim() ? ' (' + x.nota.trim() + ')' : ''));
+    });
+    const ric = (S.ric[s.id] || '').trim();
+    if(!si.length && !gia.length && !no.length && !ric) return;
+    out.push('');
+    out.push('*' + s.titolo.toUpperCase() + '*');
+    si.forEach(t => out.push('✓ ' + t));
+    gia.forEach(t => out.push('C\'è già: ' + t));
+    if(no.length) out.push('No: ' + no.join(', '));
+    if(ric) out.push('Richieste: ' + ric);
+  });
+  const voti = [];
+  STILI.forEach(g => {
+    if(g.solo && S.info.tipo !== g.solo) return;
+    const v = Object.keys(NOMI_STILE).map(k => S.voti[g.id+'-'+k] ? NOMI_STILE[k] + ' ' + S.voti[g.id+'-'+k] : '').filter(Boolean);
+    if(v.length) voti.push(g.titolo.split(' · ')[0].replace(' di ispirazione','') + ': ' + v.join(', '));
+  });
+  if(voti.length){ out.push(''); out.push('*STILI E PREFERENZE* (voti da 1 a 10)'); voti.forEach(v => out.push(v)); }
+  return out.join('\n');
+}
+function mostraRiepilogo(){
+  const vuote = Object.values(RIGHE).filter(r => visibileRiga(r) && !risposta(r));
+  document.getElementById('mancano').innerHTML = vuote.length
+    ? '<b>Voci senza risposta: ' + vuote.length + '.</b> Potete lasciarle così, oppure tornare su e completarle: ' + vuote.map(r => esc(nomeR(r))).join(', ') + '.'
+    : '<b>Avete risposto a tutte le voci.</b>';
+  document.getElementById('testo-r').textContent = testoRiepilogo();
+  const el = document.getElementById('riepilogo'); el.classList.add('aperto'); el.scrollIntoView();
+}
+document.getElementById('b-ripilogo').onclick = mostraRiepilogo;
+document.getElementById('b-wa').onclick = () => window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(testoRiepilogo()), '_blank');
+document.getElementById('b-copia').onclick = () => {
+  const t = testoRiepilogo(), m = document.getElementById('msg');
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => m.textContent = 'Testo copiato.', () => m.textContent = 'Selezionate il testo qui sopra e copiatelo.');
+};
+
+/* versione su carta: stesso formato del questionario di Fausto, compilata o vuota */
+let stampaVuota = false;
+function renderCarta(vuota){
+  const st = vuota ? {info:{}, r:{}, ric:{}, voti:{}} : S;
+  const I = st.info, tipo = I.tipo;
+  const X = (r, v) => ((st.r[r.id]||{}).v === v ? '✕' : '');
+  let h = '<div class="c-cop"><img src="img/logo.png" alt=""><h1>Questionario informativo</h1><div class="c-studio">Fausto Calvo Architetto Studio · Via Vincenzo Florio · 97013 Comiso (RG) · +39 338 245 0447 · faustocalvoarchitetto.com</div></div>';
+  h += '<div class="c-intro">Compilate questo questionario per aiutarci a capire le vostre esigenze e sviluppare un progetto in linea con ciò che desiderate.</div>';
+  h += '<div class="c-info"><div>Nome e cognome: <span>'+esc(I.nome)+'</span></div><div>Indirizzo dell\'intervento: <span>'+esc(I.indirizzo)+'</span></div>';
+  h += '<div>Tipologia di progetto: <b class="c-box">'+(tipo==='nuova'?'✕':'')+'</b>Nuova costruzione <b class="c-box">'+(tipo==='ristrutturazione'?'✕':'')+'</b>Ristrutturazione</div>';
+  h += '<div>Superficie indicativa dell\'intervento: <span>'+(I.mq?esc(I.mq)+' m² circa':'')+'</span></div></div>';
+
+  let num = 0;
+  SEZ.forEach(s => {
+    if(!vuota && s.solo && tipo !== s.solo) return;
+    num++;
+    const col3 = s.gia && tipo !== 'nuova' ? 'C\'È GIÀ' : s.piano ? 'PIANO' : s.righe.some(r => r.n) ? 'N°' : '';
+    const cols = col3 ? 5 : 4;
+    if(vuota && s.solo) h += '<div class="c-avviso">Solo per nuova costruzione</div>';
+    if(s.sotto && !s.gia) h += '<div class="c-avviso">'+s.sotto+'</div>';
+    h += '<table><tr><th class="c-tit">'+svg(s.icona)+String(num).padStart(2,'0')+' · '+s.titolo+'</th><th>SÌ</th><th>NO</th>'+(col3?'<th>'+col3+'</th>':'')+'<th>NOTE</th></tr>';
+    s.righe.forEach(r => {
+      if(r.k === 'tit'){ h += '<tr class="c-st"><td colspan="'+cols+'">'+r.t+'</td></tr>'; return; }
+      if(!vuota && r.se && !visibileRiga(r)) return;
+      const x = st.r[r.id] || {};
+      let lab = '<b>'+r.t+'</b>'+(r.h?' <small>('+r.h+')</small>':'');
+      if(r.se) lab = '↳ ' + lab + (vuota ? ' <small>se sì a «'+RIGHE[r.se].t.toLowerCase()+'»</small>' : '');
+      if(r.k === 'num'){
+        h += '<tr><td>'+lab+'</td><td class="c-x c-grigia"></td><td class="c-x c-grigia"></td>'+(col3?'<td class="c-n">'+(x.n||'')+'</td>':'')+'<td class="c-nota">'+esc(x.nota)+'</td></tr>';
+        return;
+      }
+      let c3 = '';
+      if(col3 === 'C\'È GIÀ') c3 = '<td class="c-x">'+X(r,'gia')+'</td>';
+      else if(col3 === 'PIANO') c3 = '<td class="c-n" style="width:80px">'+esc(x.v==='si'?x.piano:'')+'</td>';
+      else if(col3) c3 = '<td class="c-n'+(r.n?'':' c-grigia')+'">'+(r.n && x.v==='si' && x.n ? x.n : '')+'</td>';
+      h += '<tr'+(r.se?' class="c-sub"':'')+'><td>'+lab+'</td><td class="c-x">'+X(r,'si')+'</td><td class="c-x">'+X(r,'no')+'</td>'+c3+'<td class="c-nota">'+esc(x.nota)+'</td></tr>';
+    });
+    h += '<tr><td colspan="'+cols+'" class="c-ric">'+s.ric+':<b>'+esc(st.ric[s.id]).replace(/\n/g,'<br>')+'</b></td></tr></table>';
+  });
+
+  h += '<div class="c-stili"><div class="c-intro">Date un punteggio da 1 a 10 a ciascuna immagine, per aiutarci a definire il progetto più adatto alle vostre aspettative. Le immagini sono ispirazionali e tratte da progetti contemporanei internazionali.</div>';
+  STILI.forEach(g => {
+    if(!vuota && g.solo && tipo !== g.solo) return;
+    h += '<h2>'+g.titolo.toUpperCase()+(vuota && g.solo ? ' (solo nuova costruzione)' : '')+'</h2><div class="c-row">';
+    Object.keys(NOMI_STILE).forEach(k => {
+      const key = g.id+'-'+k, v = st.voti[key];
+      let n = ''; for(let i=1;i<=10;i++) n += '<i'+(v===i?' class="on"':'')+'>'+i+'</i>';
+      h += '<div class="c-st1'+(g.id==='palette'?' c-pal':'')+'"><b>'+NOMI_STILE[k]+'</b><img src="img/'+key+'.jpg" alt=""><div class="c-num">'+n+'</div></div>';
+    });
+    h += '</div>';
+  });
+  h += '<div class="c-fine">Grazie per averci dedicato questo tempo prezioso: ogni vostra scelta ci avvicina a immaginare e progettare la casa dei vostri sogni.<br>Non vediamo l\'ora di trasformare tutto questo in realtà.</div></div>';
+  return h;
+}
+function stampa(vuota){ stampaVuota = vuota; document.getElementById('carta').innerHTML = renderCarta(vuota); setTimeout(() => window.print(), 300); }
+window.addEventListener('beforeprint', () => { document.getElementById('carta').innerHTML = renderCarta(stampaVuota); });
+window.addEventListener('afterprint', () => { stampaVuota = false; });
+document.getElementById('b-pdf').onclick = () => stampa(false);
+document.getElementById('b-vuoto').onclick = () => stampa(true);
+
+/* con #vuoto nell'indirizzo, la stampa esce sempre come modulo vuoto */
+if(location.hash === '#vuoto') stampaVuota = true;
+window.addEventListener('afterprint', () => { if(location.hash === '#vuoto') stampaVuota = true; });
+
+disegna();
+aggiorna();
+</script>
+</body>
+</html>

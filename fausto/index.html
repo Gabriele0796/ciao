@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Il tuo questionario, due strade · per Fausto</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--fondo:#f4f4f2;--carta:#fff;--testo:#161616;--grigio:#55554f;--linea:#dcdcd8;--banda:#e3e3e0;--nero:#111;}
+body{font-family:'Jost','Avenir Next',Arial,sans-serif;font-weight:400;background:var(--fondo);color:var(--testo);line-height:1.6;}
+header{background:var(--carta);border-bottom:1px solid var(--linea);text-align:center;padding:28px 20px 26px;}
+header img{width:min(210px,58vw);}
+header h1{font-size:2.1rem;font-weight:400;margin-top:14px;line-height:1.2;}
+header p{color:var(--grigio);font-size:.92rem;margin-top:6px;}
+main{max-width:720px;margin:0 auto;padding:28px 18px 60px;}
+.lettera{font-size:1.08rem;margin-bottom:10px;}
+.lettera p+p{margin-top:12px;}
+
+.strada-t{margin:46px 0 16px;padding-top:26px;border-top:2px solid var(--nero);}
+.strada-t .n{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);}
+.strada-t h2{font-size:1.75rem;font-weight:400;line-height:1.2;margin-top:4px;}
+.intro{font-size:1.02rem;margin-bottom:18px;}
+.intro p+p{margin-top:10px;}
+
+h3.sotto{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--banda);padding:8px 12px;margin:26px 0 12px;}
+.card{background:var(--carta);border:1px solid var(--linea);padding:16px 18px;margin-bottom:12px;}
+.card h4{font-size:1.04rem;font-weight:600;margin-bottom:6px;display:flex;align-items:baseline;gap:10px;}
+.card h4 .num{font-size:1.5rem;font-weight:300;line-height:1;}
+.card p{font-size:.97rem;}
+.card p+p{margin-top:6px;}
+.prima{font-size:.92rem;color:var(--grigio);border-left:3px solid var(--banda);padding-left:10px;margin-bottom:8px;}
+.ora b{font-weight:600;}
+ul.mod{list-style:none;}
+ul.mod li{background:var(--carta);border:1px solid var(--linea);padding:12px 16px;margin-bottom:8px;font-size:.97rem;}
+ul.mod li b{font-weight:600;}
+.limite{background:var(--carta);border:1px dashed var(--grigio);padding:16px 18px;margin:18px 0 0;font-size:.97rem;}
+.cta{display:block;text-align:center;background:var(--nero);color:#fff;text-decoration:none;font-weight:600;font-size:1.02rem;padding:16px;margin:22px 0 6px;}
+.cta-nota{text-align:center;font-size:.88rem;color:var(--grigio);}
+
+.domande{background:var(--nero);color:#fff;padding:26px 22px;margin-top:50px;}
+.domande h2{font-size:1.6rem;font-weight:400;line-height:1.2;margin-bottom:10px;}
+.domande>p{color:#d6d6d2;font-size:1rem;}
+.domande ol{list-style:none;counter-reset:d;margin:20px 0 4px;}
+.domande ol li{counter-increment:d;font-size:1.25rem;line-height:1.35;padding:14px 0 14px 44px;position:relative;border-top:1px solid #3a3a3a;}
+.domande ol li::before{content:counter(d);position:absolute;left:0;top:12px;width:30px;height:30px;border:1px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.pezzi{background:var(--carta);border:1px solid var(--linea);padding:18px 20px;margin-top:14px;}
+.pezzi p{font-size:.97rem;margin-bottom:10px;}
+.pezzi ul{margin-left:20px;font-size:.97rem;}
+.pezzi li{margin-bottom:5px;}
+.chiusa{text-align:center;font-size:1.05rem;margin:28px 0 8px;}
+.ps{font-size:.92rem;color:var(--grigio);margin-top:26px;border-top:1px solid var(--linea);padding-top:16px;}
+footer{text-align:center;font-size:.8rem;color:var(--grigio);padding:0 20px 40px;}
+@media print{.cta,.cta-nota{display:none;}body{background:#fff;}.card,.domande,.pezzi{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<header>
+  <img src="questionario/img/logo.png" alt="Fausto Calvo · Architetto">
+  <h1>Il tuo questionario, due strade</h1>
+  <p>Da provare dal telefono · dicembre 2026</p>
+</header>
+<main>
+
+<div class="lettera">
+  <p>Fausto, ho guardato le due versioni del tuo questionario e il foglio compilato a mano dal cliente della ristrutturazione.</p>
+  <p>Ti mando due strade.</p>
+  <p>La prima è il tuo questionario, con qualche accortezza: le domande sono le tue. La seconda l'ho pensata da zero, come se il questionario non esistesse ancora.</p>
+  <p>Non devi sceglierne una e buttare l'altra. In fondo ti faccio due domande, e mi basta la tua risposta a quelle.</p>
+</div>
+
+<!-- STRADA 1 -->
+<div class="strada-t"><div class="n">Strada 1</div><h2>Il tuo, con qualche accortezza</h2></div>
+<div class="intro">
+  <p>Ho lasciato le tue domande, le tue sezioni e il voto da 1 a 10 sugli stili. Ho cambiato solo il modo in cui si compila, partendo da quello che è successo sul foglio compilato.</p>
+</div>
+
+<h3 class="sotto">Cosa ho visto sul foglio compilato</h3>
+<div class="card">
+  <h4>Il cliente scrive fuori dalle caselle</h4>
+  <p class="prima">Accanto all'armadio d'ingresso ha aggiunto "a scomparsa" a margine. Nella colonna del piano della lavanderia ha scritto "piccolo wc, no bidet".</p>
+  <p class="ora"><b>Ora:</b> ogni voce ha la sua nota, e la colonna del piano compare solo dopo il Sì.</p>
+</div>
+<div class="card">
+  <h4>Sui bagni si è perso</h4>
+  <p class="prima">I bagni erano in quattro punti diversi. Ha segnato "1", l'ha cerchiato, ha cancellato una frase e poi ha riscritto fuori dal riquadro "BAGNO COMPLETO 1!".</p>
+  <p class="ora"><b>Ora:</b> tutti i bagni stanno in una sezione sola, uno sotto l'altro.</p>
+</div>
+<div class="card">
+  <h4>Righe che non lo riguardavano</h4>
+  <p class="prima">Ha risposto No al bagno in suite, ma il foglio gli chiedeva comunque vasca e bidet in suite.</p>
+  <p class="ora"><b>Ora:</b> le voci che dipendono da un'altra compaiono solo se servono. Su carta restano tutte, con scritto "se sì a…".</p>
+</div>
+<div class="card">
+  <h4>"Esistente"</h4>
+  <p class="prima">Sulle telecamere ha scritto a mano "esistente", perché poteva rispondere solo Sì o No.</p>
+  <p class="ora"><b>Ora:</b> nelle ristrutturazioni ogni impianto ha anche "C'è già".</p>
+</div>
+<div class="card">
+  <h4>Lo stile funziona benissimo</h4>
+  <p class="prima">Mediterraneo 1, minimal 10, luxury 6. Si capisce al primo sguardo.</p>
+  <p class="ora"><b>Ora:</b> il voto è lo stesso. Dal telefono ogni stile ha il suo riquadro e si tocca il numero.</p>
+</div>
+
+<h3 class="sotto">Le altre accortezze</h3>
+<ul class="mod">
+  <li><b>Un solo questionario.</b> La prima domanda è "nuova costruzione o ristrutturazione". La parte sull'edificio e lo stile degli esterni compaiono solo per la nuova costruzione, come avevi fatto tu nelle due versioni.</li>
+  <li><b>Le voci delle due versioni unite.</b> Dalla villa: camere doppie, locale tecnico, cantina o deposito. Dalla ristrutturazione: benessere, camere ospiti, zona living secondaria.</li>
+  <li><b>Una voce in più: "Vasca negli altri bagni".</b> L'aveva scritta il cliente a mano ("no vasca").</li>
+  <li><b>Tutto al "voi".</b> Prima si apriva con "compila… le tue esigenze" e poi si passava ad "attribuite… vostre".</li>
+  <li><b>Un refuso corretto.</b> Nella versione villa il riquadro dell'edificio diceva "Richieste particolari per la zona giorno".</li>
+  <li><b>Si compila dal telefono.</b> Le risposte restano salvate sul telefono del cliente. Alla fine il riepilogo ti arriva su WhatsApp, oppure il cliente lo salva in PDF nello stesso formato del tuo foglio.</li>
+  <li><b>C'è sempre la carta.</b> In fondo alla pagina si stampa il modulo vuoto, con le tabelle come le tue e una colonna per le note.</li>
+</ul>
+
+<a class="cta" href="questionario/index.html">Prova la strada 1</a>
+
+<!-- STRADA 2 -->
+<div class="strada-t"><div class="n">Strada 2</div><h2>Una storia nuova</h2></div>
+<div class="intro">
+  <p>Il tuo questionario chiede le stanze: soggiorno sì, cucina sì, quanti bagni. A te servono, ma molte di queste cose le sai già prima di chiederle.</p>
+  <p>Quello che il cliente non ti scrive è come vive. Ed è da lì che dipende come disegni le stanze.</p>
+  <p>Così la strada 2 parte dalle persone, e alle stanze arriva dopo.</p>
+</div>
+
+<h3 class="sotto">Perché secondo me funziona meglio</h3>
+<div class="card">
+  <h4><span class="num">1</span>Una domanda alla volta</h4>
+  <p>Dal telefono, quasi cinquanta righe di Sì e No stancano. Una domanda per schermata somiglia di più a una chiacchierata, ed è più facile arrivare in fondo.</p>
+</div>
+<div class="card">
+  <h4><span class="num">2</span>Prima le giornate, poi le stanze</h4>
+  <p>Cucinano ogni giorno o quasi mai? Qualcuno lavora da casa? Ricevono spesso gente? Ogni risposta ti dice qualcosa che "soggiorno: sì" non ti dice.</p>
+</div>
+<div class="card">
+  <h4><span class="num">3</span>Cosa è indispensabile, e cosa no</h4>
+  <p>Gli spazi sono divisi in due: quelli a cui non rinunciano e quelli che vorrebbero se c'è posto. Quando lo spazio o la spesa non bastano, sai già da dove togliere.</p>
+</div>
+<div class="card">
+  <h4><span class="num">4</span>Lo stile scelto con l'occhio</h4>
+  <p>Sono le tue foto, ma senza il nome sotto. Il cliente tocca quelle che sente vicine e poi sceglie tre parole per la casa: luminosa, calda, essenziale. Con scritto "Luxury" sotto, il rischio è che voti la parola e non l'immagine.</p>
+</div>
+<div class="card">
+  <h4><span class="num">5</span>Le priorità, in ordine</h4>
+  <p>Luce, spazio, bollette leggere, privacy: ne sceglie tre, partendo dalla più importante. Se due richieste si scontrano, sai quale pesa di più.</p>
+</div>
+<div class="card">
+  <h4><span class="num">6</span>Alla fine, una scheda</h4>
+  <p>Non ti arriva un elenco di Sì e No. Ti arriva una scheda che si legge in un minuto: chi vivrà la casa, come vive, cosa conta di più, le foto scelte.</p>
+  <p>Al primo incontro arrivi sapendo già da dove partire.</p>
+</div>
+
+<div class="limite">Un limite, e te lo dico subito: le domande le ho scritte io, e non sono un architetto. Ne mancherà qualcuna che tu faresti, e qualcuna ti sembrerà inutile. Per questo è una strada, non un questionario finito.</div>
+
+<a class="cta" href="questionario-nuovo/index.html">Prova la strada 2</a>
+<p class="cta-nota">Fallo come se fossi un tuo cliente: ci vogliono circa 10 minuti.</p>
+
+<!-- DOMANDE -->
+<div class="domande">
+  <h2>Due domande per te</h2>
+  <p>Non serve stravolgere il tuo questionario. Mi basta sapere questo:</p>
+  <ol>
+    <li>Cosa cambieresti, nell'una o nell'altra?</li>
+    <li>Cosa ti piace della strada 2 che metteresti nella tua?</li>
+  </ol>
+</div>
+
+<div class="pezzi">
+  <p>Dalla strada 2 si può prendere anche un pezzo solo e aggiungerlo alla tua. Per esempio:</p>
+  <ul>
+    <li>chi vivrà la casa e come passa le giornate;</li>
+    <li>per le ristrutturazioni, cosa tenere e cosa cambiare della casa di oggi;</li>
+    <li>"indispensabile" e "se c'è posto" per gli spazi;</li>
+    <li>le tre parole per la casa;</li>
+    <li>le tre priorità in ordine;</li>
+    <li>"non sappiamo, consigliateci voi" negli impianti;</li>
+    <li>tempi e spesa, con la risposta "preferiamo parlarne a voce";</li>
+    <li>la scheda finale al posto del riepilogo.</li>
+  </ul>
+</div>
+
+<p class="chiusa">Rispondimi quando vuoi, anche con un vocale.</p>
+
+<p class="ps">P.S. Sul foglio compilato ci sono le tue spunte verdi, riga per riga. Se il questionario arriva al cliente prima del primo incontro, la riunione parte dalle sue risposte e non dalle domande.</p>
+
+</main>
+<footer>Gabriele Vaccaro · Impatto Studio</footer>
+</body>
+</html>
